@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=NAX first run
+Exec=nax-theme --first-run
+Icon=preferences-desktop
+Categories=Settings;

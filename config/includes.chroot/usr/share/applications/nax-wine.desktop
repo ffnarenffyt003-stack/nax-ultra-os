@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=NAX Wine Manager
+Exec=nax-wine
+Icon=wine
+Categories=Settings;

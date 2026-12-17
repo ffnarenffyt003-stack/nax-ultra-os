@@ -1,0 +1,23 @@
+#!/bin/sh
+# usage: nax-theme [jarvis|ultron] [performance|balanced|cinematic]
+dir="$HOME/.config/nax"; mkdir -p "$dir"
+[ "$1" = --first-run ] && { [ -f "$dir/theme" ] && exit 0; sleep 3; set -- jarvis balanced; }
+mode=$1; perf=$2
+[ -n "$mode" ] || mode=$(zenity --list --title="NAX theme" --column=Mode jarvis ultron) || exit 0
+[ -n "$perf" ] || perf=$(zenity --list --title="Visual profile" --column=Profile balanced performance cinematic) || exit 0
+case $mode in jarvis) rgb="0.031 0.051 0.086";; ultron) rgb="0.10 0.02 0.04";; *) exit 1;; esac
+case $perf in performance) comp=false a=1.0;; balanced) comp=true a=0.92;; cinematic) comp=true a=0.80;; *) exit 1;; esac
+q() { xfconf-query -c "$@"; }
+q xsettings -p /Net/ThemeName -n -t string -s Adwaita-dark
+q xfwm4 -p /general/use_compositing -n -t bool -s $comp
+set -- $rgb
+for p in 1 2; do
+  q xfce4-panel -p /panels/panel-$p/background-style -n -t int -s 1
+  q xfce4-panel -p /panels/panel-$p/background-rgba -n -t double -t double -t double -t double -s $1 -s $2 -s $3 -s $a
+done
+for m in $(xrandr --listmonitors | awk 'NR>1{print $NF}'); do
+  base=/backdrop/screen0/monitor$m/workspace0
+  q xfce4-desktop -p $base/last-image -n -t string -s /usr/share/backgrounds/nax/$mode.svg
+  q xfce4-desktop -p $base/image-style -n -t int -s 5
+done
+echo "$mode $perf" > "$dir/theme"

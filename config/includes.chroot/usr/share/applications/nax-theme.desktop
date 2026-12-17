@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=NAX Theme Switcher
+Exec=nax-theme
+Icon=preferences-desktop-theme
+Categories=Settings;

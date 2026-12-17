@@ -1,0 +1,20 @@
+name: Build NAX ISO
+on: [push, workflow_dispatch]
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build
+        run: |
+          docker run --privileged --rm -v "$PWD":/w -w /w debian:trixie bash -ec '
+            apt-get update && apt-get install -y live-build
+            chmod +x auto/config config/hooks/normal/*
+            lb config && lb build
+            sha256sum *.iso > SHA256SUMS; ls -lh *.iso'
+      - uses: actions/upload-artifact@v6
+        with:
+          name: nax-ultra-os
+          path: |
+            *.iso
+            SHA256SUMS

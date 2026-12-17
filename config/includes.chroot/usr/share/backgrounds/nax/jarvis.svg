@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#080D16"/>
+<g fill="none" stroke="#168BFF"><circle cx="960" cy="540" r="230" stroke-width="2"/><circle cx="960" cy="540" r="270" stroke-width="10" stroke-dasharray="260 90" opacity=".5"/><circle cx="960" cy="540" r="330" stroke="#00D9FF" opacity=".25"/></g>
+<text x="960" y="555" text-anchor="middle" font-family="sans-serif" font-size="44" fill="#8BEFFF">NAX ULTRA</text></svg>

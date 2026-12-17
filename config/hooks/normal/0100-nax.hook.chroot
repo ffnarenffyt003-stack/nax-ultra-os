@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+export DEBIAN_FRONTEND=noninteractive
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y wine wine64 wine32:i386 winetricks
+chmod 755 /usr/local/bin/nax-*
+B=/etc/calamares/branding/debian/branding.desc
+[ -f "$B" ] && sed -i -E 's/^([[:space:]]*(productName|shortProductName|versionedName|shortVersionedName):).*/\1 "NAX ULTRA OS"/' "$B"
+exit 0

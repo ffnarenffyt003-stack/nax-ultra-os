@@ -1,0 +1,13 @@
+#!/bin/bash
+root="$HOME/.local/share/nax-wine"; mkdir -p "$root"
+name=$(zenity --entry --title="NAX Wine Manager" --text="$(wine --version)
+Prefix name (new or existing). Existing: $(ls "$root" | tr '\n' ' ')" --entry-text=default) || exit 0
+[[ $name =~ ^[A-Za-z0-9_-]+$ ]] || { zenity --error --text="Use letters, numbers, - or _"; exit 1; }
+export WINEPREFIX="$root/$name"
+act=$(zenity --list --title="$name" --column=Action "Run a Windows program" "Configure Wine" "Winetricks") || exit 0
+case $act in
+  Run*) f=$(zenity --file-selection --file-filter="Programs | *.exe *.EXE *.msi") || exit 0
+        zenity --question --no-markup --text="Run $f? Only run files you trust." && wine start /wait /unix "$f";;
+  Conf*) winecfg;;
+  Wine*) winetricks;;
+esac
